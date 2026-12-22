@@ -46,6 +46,10 @@ On Windows, download the source ZIP or clone, install Python 3.10+, then double-
 
 安装完成后运行 `cutcheck-gui`，选择多部视频或目录、保存位置，点击开始审片。完成后打开报告。所有处理仍在本机完成，扫描可取消。
 
+## CI platform verification
+
+The default GitHub Actions workflow runs Python 3.10 and 3.12 on Ubuntu, Windows and Intel macOS (`macos-15-intel`). Apple Silicon (`macos-15`) remains selectable under Actions → Tests → Run workflow. Hosted ARM64 runner allocation was exhausted in the previous run before any test started; a cancelled job is not a pass. Check the actual workflow results for the tested architecture.
+
 ## Reproducible demo
 
 Generate a synthetic clip with a black interval, a brief flash, a freeze, and an audio gap. No third-party footage is needed.

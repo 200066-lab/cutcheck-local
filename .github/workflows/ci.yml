@@ -4,6 +4,14 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      mac_runner:
+        description: macOS runner architecture
+        type: choice
+        default: macos-15-intel
+        options:
+          - macos-15-intel
+          - macos-15
 permissions:
   contents: read
 jobs:
@@ -31,9 +39,10 @@ jobs:
           if errorlevel 1 exit /b 1
           call launch-windows.cmd --version
   macos:
-    # One hosted macOS runner executes both Python versions sequentially.
-    # This avoids competing macOS matrix allocations without dropping coverage.
-    runs-on: macos-latest
+    # Standard Intel macOS is the default after ARM64 runner allocation failures.
+    # Run the same full suite for Apple Silicon with the manual macos-15 option.
+    name: macOS (${{ inputs.mac_runner || 'macos-15-intel' }})
+    runs-on: ${{ inputs.mac_runner || 'macos-15-intel' }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
