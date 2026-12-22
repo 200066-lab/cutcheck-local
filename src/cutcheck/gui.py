@@ -26,7 +26,8 @@ class Job:
             raise ValueError("Sample rate must be between 0.2 and 60")
         if Path(self.output).exists():
             raise ValueError("Output directory already exists")
-        cmd=[executable or sys.executable,"-m","cutcheck","--output",self.output,
+        prefix=[executable or sys.executable,"--worker"] if getattr(sys,"frozen",False) else [executable or sys.executable,"-m","cutcheck"]
+        cmd=prefix+["--output",self.output,
              "--sample-fps",str(self.sample_fps)]
         if not self.audio: cmd.append("--no-audio")
         if not self.thumbnails: cmd.append("--no-thumbnails")

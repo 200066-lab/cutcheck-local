@@ -20,3 +20,11 @@ class GuiJobTests(unittest.TestCase):
             with self.assertRaises(ValueError):Job(("a.mp4",),td,8,True,True).command()
     def test_no_inputs(self):
         with self.assertRaises(ValueError):Job((),"unused",8,True,True).command()
+
+    def test_frozen_worker_uses_own_executable(self):
+        import sys
+        from unittest.mock import patch
+        with tempfile.TemporaryDirectory() as td:
+            with patch.object(sys,"frozen",True,create=True):
+                cmd=Job(("demo.mp4",),str(Path(td)/"out"),8,True,True).command("CutCheck.exe")
+            self.assertEqual(cmd[:2],["CutCheck.exe","--worker"])

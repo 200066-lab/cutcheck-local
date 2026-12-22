@@ -101,7 +101,7 @@ def analyze_samples(samples: Iterable[Sample], config: Config,
             if previous.luma <= config.black_level:
                 black.append((previous.time, current.time))
             diff = _delta(previous, current)
-            if diff <= config.freeze_delta and float(np.mean(np.max(np.abs(previous.rgb-current.rgb),axis=2) > .02)) <= .005 and previous.luma > config.black_level and current.luma > config.black_level:
+            if diff <= config.freeze_delta and float(np.mean(np.max(np.abs(previous.rgb-current.rgb),axis=2) > .10)) <= .005 and previous.luma > config.black_level and current.luma > config.black_level:
                 frozen.append((previous.time, current.time))
             if diff >= config.cut_delta:
                 findings.append(Finding("hard_cut", current.time, current.time, "info",

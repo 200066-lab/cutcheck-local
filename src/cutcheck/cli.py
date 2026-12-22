@@ -44,8 +44,10 @@ def main(argv:list[str]|None=None)->int:
     except (ValueError,OSError) as exc:
         parser.error(str(exc))
     results=[]
+    name_counts={p.name.casefold():sum(q.name.casefold()==p.name.casefold() for q in videos) for p in videos}
     any_candidates=False; error=False
     for index,p in enumerate(videos,1):
+        label=f"{p.name} [video {index:03}]" if name_counts[p.name.casefold()]>1 else p.name
         try:
             meta,findings=inspect(p,cfg,not args.no_audio)
             entries=[i.as_dict() for i in findings]
@@ -66,10 +68,10 @@ def main(argv:list[str]|None=None)->int:
                     try: thumbnail(p,t,directory/name)
                     except (OSError,ValueError,av_error()): continue
                     issue["images"].append("frames/"+name)
-            results.append({"file":p.name,"metadata":meta,"findings":entries})
-            print(f"{p.name}: {sum(x['confidence']!='info' for x in entries)} candidates")
+            results.append({"file":label,"metadata":meta,"audio_checked":bool(not args.no_audio and meta["has_audio"]),"findings":entries})
+            print(f"{label}: {sum(x['confidence']!='info' for x in entries)} candidates")
         except (OSError,ValueError,av_error()) as exc:
-            error=True;results.append({"file":p.name,"error":str(exc).replace(str(p),p.name)})
+            error=True;results.append({"file":label,"error":str(exc).replace(str(p),p.name)})
             print(f"{p.name}: ERROR {exc}",file=sys.stderr)
     write_reports(out,results,cfg)
     print(f"Report: {out/'report.html'}")

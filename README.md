@@ -42,7 +42,7 @@ Exit status: 0 completed, 1 media error, 2 candidates with `--fail-on-candidate`
 
 ## Desktop GUI / 桌面审片
 
-On Windows, download the source ZIP or clone, install Python 3.10+, then double-click `setup-windows.cmd` (creates a local virtual environment and downloads dependencies) once. Double-click `launch-windows.cmd` on later runs. No administrator permissions are required for this setup. After installing the package, launch `cutcheck-gui` (or `python -m cutcheck.gui`). Pick one or more videos or folders, choose the report parent folder, and press Scan. CutCheck makes a new timestamped output directory. Select Open report after scanning. The bilingual desktop GUI uses Python's standard Tkinter library; if it is missing, install the Tcl/Tk support for your Python distribution or use the CLI.
+On Windows, download the source ZIP or clone, install Python 3.10+, then double-click `setup-windows.cmd` (creates a local virtual environment and downloads dependencies) once. Double-click `launch-windows.cmd` on later runs. No administrator permissions are required for this setup. If Python is not detected, install a real Python 3.10+ interpreter from python.org or set `CUTCHECK_PYTHON` to an existing full python.exe path; Microsoft Store aliases alone are not interpreters. To verify the installed launcher, run `launch-windows.cmd --version`. After installing the package, launch `cutcheck-gui` (or `python -m cutcheck.gui`). Pick one or more videos or folders, choose the report parent folder, and press Scan. CutCheck makes a new timestamped output directory. Select Open report after scanning. The bilingual desktop GUI uses Python's standard Tkinter library; if it is missing, install the Tcl/Tk support for your Python distribution or use the CLI.
 
 安装完成后运行 `cutcheck-gui`，选择多部视频或目录、保存位置，点击开始审片。完成后打开报告。所有处理仍在本机完成，扫描可取消。
 
@@ -57,6 +57,17 @@ cutcheck demo.mp4 --sample-fps 16 --output qc-demo
 
 Expected candidate regions: black near 2–3 s, flash near 4.25 s (detection still depends on sampling and threshold), freeze near 6–8 s, silence near 9–10 s. Results vary slightly with encode timing.
 
+## Build a Windows portable version
+
+From a clean environment with the project installed, install PyInstaller and run:
+
+```sh
+python -m pip install pyinstaller
+python tools/build_portable.py --output portable-build
+```
+
+The resulting `portable-build/dist/CutCheck/` folder is the distribution; keep its contents together. Run CutCheck.exe with no arguments to open the GUI, or pass CLI arguments. This locally built distribution is not code-signed; review the source before building. The repository source ZIP is not a portable executable.
+
 ## Development
 
 ```sh
@@ -64,7 +75,7 @@ python -m pip install -e .
 python -m unittest discover -s tests -v
 ```
 
-Tests create synthetic media during execution; no copyrighted footage is in the repository. See [CONTRIBUTING.md](CONTRIBUTING.md), issues and the [roadmap](ROADMAP.md).
+On a desktop with Tk available, run `python tools/gui_smoke.py` after installation for actual GUI selection, cancellation, restart and report verification. Tests create synthetic media during execution; no copyrighted footage is in the repository. See [CONTRIBUTING.md](CONTRIBUTING.md), issues and the [roadmap](ROADMAP.md).
 
 ## 中文简介
 

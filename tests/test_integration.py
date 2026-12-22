@@ -51,3 +51,22 @@ class EndToEndTests(unittest.TestCase):
             self.assertEqual(len(silence),1)
             self.assertGreaterEqual(silence[0]["start"],.85)
             self.assertLessEqual(silence[0]["end"],2.15)
+    def test_duplicate_basenames_and_missing_audio(self):
+        import shutil
+        with tempfile.TemporaryDirectory() as td:
+            r=Path(td); a=r/"a"; b=r/"b"; a.mkdir(); b.mkdir()
+            p=a/"12.mp4"
+            with av.open(str(p),"w") as c:
+                v=c.add_stream("mpeg4",rate=8);v.codec_context.width=64;v.codec_context.height=64;v.codec_context.pix_fmt="yuv420p"
+                for i in range(16):
+                    f=av.VideoFrame.from_ndarray(np.zeros((64,64,3),np.uint8),format="rgb24")
+                    for packet in v.encode(f):c.mux(packet)
+                for packet in v.encode():c.mux(packet)
+            shutil.copyfile(p,b/"12.mp4")
+            out=r/"qc"
+            self.assertEqual(main([str(a),str(b),"--output",str(out),"--no-thumbnails"]),0)
+            videos=json.loads((out/"report.json").read_text())["videos"]
+            self.assertEqual(len(videos),2)
+            self.assertNotEqual(videos[0]["file"], videos[1]["file"])
+            self.assertFalse(any(v["audio_checked"] for v in videos))
+            self.assertIn("No audio track",(out/"report.html").read_text(encoding="utf8"))

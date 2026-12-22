@@ -10,3 +10,5 @@ qc-*/
 *.mov
 *.mkv
 .env
+portable-build/
+*.spec
