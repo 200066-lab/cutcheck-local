@@ -40,6 +40,12 @@ Default sampling is 8 fps; short one-frame anomalies can be missed. Increase `--
 
 Exit status: 0 completed, 1 media error, 2 candidates with `--fail-on-candidate` (CLI usage errors also use argparse's standard 2).
 
+## Desktop GUI / 桌面审片
+
+On Windows, download the source ZIP or clone, install Python 3.10+, then double-click `setup-windows.cmd` (creates a local virtual environment and downloads dependencies) once. Double-click `launch-windows.cmd` on later runs. No administrator permissions are required for this setup. After installing the package, launch `cutcheck-gui` (or `python -m cutcheck.gui`). Pick one or more videos or folders, choose the report parent folder, and press Scan. CutCheck makes a new timestamped output directory. Select Open report after scanning. The bilingual desktop GUI uses Python's standard Tkinter library; if it is missing, install the Tcl/Tk support for your Python distribution or use the CLI.
+
+安装完成后运行 `cutcheck-gui`，选择多部视频或目录、保存位置，点击开始审片。完成后打开报告。所有处理仍在本机完成，扫描可取消。
+
 ## Reproducible demo
 
 Generate a synthetic clip with a black interval, a brief flash, a freeze, and an audio gap. No third-party footage is needed.

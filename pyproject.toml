@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "cutcheck-local"
-version = "0.1.0"
+version = "0.2.0"
 description = "Offline video quality-control triage for editors"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -14,6 +14,7 @@ keywords = ["video", "editing", "quality-control", "postproduction", "ffmpeg"]
 classifiers = ["Programming Language :: Python :: 3", "Operating System :: OS Independent"]
 [project.scripts]
 cutcheck = "cutcheck.cli:main"
+cutcheck-gui = "cutcheck.gui:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
